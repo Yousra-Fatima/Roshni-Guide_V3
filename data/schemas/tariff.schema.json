@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "as_of_date",
+    "source_reference",
+    "net_billing_cutoff_date",
+    "residential_slabs",
+    "net_billing",
+    "bill_charges",
+    "bill_check"
+  ],
+  "properties": {
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "net_billing_cutoff_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "net_billing": {
+      "type": "object",
+      "required": [
+        "buyback_pkr_per_kwh",
+        "legacy_net_metering_credit_pkr_per_kwh",
+        "grandfather_cutoff_date",
+        "is_sample_assumption"
+      ],
+      "properties": {
+        "buyback_pkr_per_kwh": {
+          "type": "object",
+          "required": [
+            "low",
+            "base",
+            "high"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "legacy_net_metering_credit_pkr_per_kwh": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "is_sample_assumption": {
+          "type": "boolean"
+        },
+        "grandfather_cutoff_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "source_reference": {
+      "type": "string",
+      "minLength": 10
+    },
+    "residential_slabs": {
+      "type": "object",
+      "required": [
+        "is_sample_assumption",
+        "slab_application",
+        "rules",
+        "lifeline",
+        "protected",
+        "unprotected",
+        "slab_application_by_tier"
+      ],
+      "properties": {
+        "is_sample_assumption": {
+          "type": "boolean"
+        },
+        "slab_application": {
+          "const": "by_tier"
+        },
+        "rules": {
+          "type": "object",
+          "required": [
+            "protected",
+            "lifeline"
+          ]
+        },
+        "lifeline": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "upto_units",
+              "rate_pkr_per_kwh",
+              "fixed_pkr_per_kw_month"
+            ],
+            "properties": {
+              "upto_units": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "rate_pkr_per_kwh": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fixed_pkr_per_kw_month": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "protected": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "upto_units",
+              "rate_pkr_per_kwh",
+              "fixed_pkr_per_kw_month"
+            ],
+            "properties": {
+              "upto_units": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "rate_pkr_per_kwh": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fixed_pkr_per_kw_month": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "unprotected": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "upto_units",
+              "rate_pkr_per_kwh",
+              "fixed_pkr_per_kw_month"
+            ],
+            "properties": {
+              "upto_units": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "rate_pkr_per_kwh": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fixed_pkr_per_kw_month": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "slab_application_by_tier": {
+          "type": "object",
+          "required": [
+            "lifeline",
+            "protected",
+            "unprotected"
+          ],
+          "additionalProperties": {
+            "enum": [
+              "incremental",
+              "single_rate"
+            ]
+          }
+        }
+      }
+    },
+    "bill_check": {
+      "type": "object",
+      "required": [
+        "actual_below_model_percent",
+        "actual_above_model_percent"
+      ],
+      "properties": {
+        "actual_below_model_percent": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "actual_above_model_percent": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "bill_charges": {
+      "type": "object",
+      "required": [
+        "fuel_adjustment_pkr_per_kwh",
+        "quarterly_adjustment_pkr_per_kwh",
+        "surcharge_pkr_per_kwh",
+        "electricity_duty_percent",
+        "sales_tax_percent",
+        "muct_kmc_pkr",
+        "tv_fee_pkr",
+        "verification"
+      ],
+      "properties": {
+        "fuel_adjustment_pkr_per_kwh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quarterly_adjustment_pkr_per_kwh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "surcharge_pkr_per_kwh": {
+          "type": "object",
+          "required": [
+            "lifeline",
+            "protected",
+            "unprotected"
+          ],
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "electricity_duty_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sales_tax_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "muct_kmc_pkr": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tv_fee_pkr": {
+          "type": "number",
+          "minimum": 0
+        },
+        "verification": {
+          "type": "object",
+          "required": [
+            "protected",
+            "unprotected",
+            "lifeline"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "fuel_adjustment_rules": {
+          "type": "object",
+          "required": [
+            "lifeline_exempt",
+            "negative_not_passed_up_to_units"
+          ],
+          "properties": {
+            "lifeline_exempt": {
+              "type": "boolean"
+            },
+            "negative_not_passed_up_to_units": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

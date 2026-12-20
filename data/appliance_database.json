@@ -1,0 +1,114 @@
+{
+  "version": "2026.2-sample",
+  "note": "Typical Pakistani household ratings; sample values, not measured.",
+  "appliances": [
+    {
+      "name": "LED Bulb",
+      "watts": 12,
+      "default_hours": 6,
+      "default_qty": 4,
+      "essential_capable": true,
+      "surge_watts": 12,
+      "simultaneous_use_percent": 100,
+      "labels": {
+        "ur": "LED bulb"
+      }
+    },
+    {
+      "name": "Ceiling Fan",
+      "watts": 75,
+      "default_hours": 10,
+      "default_qty": 3,
+      "essential_capable": true,
+      "surge_watts": 150,
+      "simultaneous_use_percent": 80,
+      "labels": {
+        "ur": "Chhat ka pankha"
+      }
+    },
+    {
+      "name": "Wi-Fi Router",
+      "watts": 15,
+      "default_hours": 24,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 15,
+      "simultaneous_use_percent": 100,
+      "labels": {
+        "ur": "Wi-Fi router"
+      }
+    },
+    {
+      "name": "Refrigerator",
+      "watts": 150,
+      "default_hours": 12,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 900,
+      "simultaneous_use_percent": 50,
+      "labels": {
+        "ur": "Fridge"
+      }
+    },
+    {
+      "name": "Deep Freezer",
+      "watts": 200,
+      "default_hours": 12,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 1000,
+      "simultaneous_use_percent": 50,
+      "labels": {
+        "ur": "Deep freezer"
+      }
+    },
+    {
+      "name": "LED TV",
+      "watts": 100,
+      "default_hours": 5,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 100,
+      "simultaneous_use_percent": 100,
+      "labels": {
+        "ur": "LED TV"
+      }
+    },
+    {
+      "name": "Laptop + phone chargers",
+      "watts": 80,
+      "default_hours": 6,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 80,
+      "simultaneous_use_percent": 100,
+      "labels": {
+        "ur": "Laptop + phone charger"
+      }
+    },
+    {
+      "name": "Water Pump (1 HP)",
+      "watts": 750,
+      "default_hours": 1,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 2200,
+      "simultaneous_use_percent": 30,
+      "labels": {
+        "ur": "Pani ki motor (1 HP)"
+      }
+    },
+    {
+      "name": "Washing Machine",
+      "watts": 500,
+      "default_hours": 1,
+      "default_qty": 1,
+      "essential_capable": true,
+      "surge_watts": 1200,
+      "simultaneous_use_percent": 30,
+      "labels": {
+        "ur": "Kapre dhone ki machine"
+      }
+    }
+  ]
+}

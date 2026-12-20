@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "appliances"
+  ],
+  "properties": {
+    "appliances": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "watts",
+          "default_qty",
+          "surge_watts",
+          "simultaneous_use_percent",
+          "labels"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "watts": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "default_qty": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "surge_watts": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "simultaneous_use_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "labels": {
+            "type": "object",
+            "required": [
+              "ur"
+            ],
+            "properties": {
+              "ur": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

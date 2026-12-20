@@ -1,0 +1,17 @@
+{
+  "version": "2026.1-sample",
+  "as_of_date": "2026-12-18",
+  "source_label": "Illustrative sample snapshot \u2014 replace with 3 supplier quotes",
+  "is_verified_quote": false,
+  "pv_installed_pkr_per_kw_range": {
+    "low": 145000,
+    "base": 165000,
+    "high": 195000
+  },
+  "battery_pkr_per_kwh_range": {
+    "low": 65000,
+    "base": 80000,
+    "high": 98000
+  },
+  "is_sample_assumption": true
+}

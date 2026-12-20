@@ -1,0 +1,159 @@
+{
+  "version": "2026.6",
+  "as_of_date": "2026-02-12",
+  "region": "Karachi (K-Electric)",
+  "source_reference": "NEPRA S.R.O. 279(I)/2026 dated 12 Feb 2026, Annex-C: GoP Applicable Schedule of Tariff for K-Electric Consumers (pages 17-18 of 51)",
+  "source_url": null,
+  "net_billing_cutoff_date": "2026-02-09",
+  "residential_slabs": {
+    "is_sample_assumption": false,
+    "slab_application": "by_tier",
+    "note": "Non-ToU residential, A-1 Annex-C. Rates in Rs/kWh (variable) and Rs/kW/month (fixed, charged on sanctioned load; the rate follows the bracket the month's total falls in). Protected: units are billed incrementally (e.g. 138 units = 100 x 10.54 + 38 x 13.01), verified on KE bills Oct and Dec 2026. Lifeline is assumed incremental too (unverified). Unprotected: every unit is billed at the rate of the bracket the total falls in (consistent with KE's own calculator, not yet seen on a 2026 bill). ToU tariffs are not modelled.",
+    "rules": {
+      "protected": {
+        "max_monthly_units": 200,
+        "consecutive_months": 6,
+        "non_tou_only": true
+      },
+      "lifeline": {
+        "max_monthly_units": 100,
+        "max_sanctioned_kw": 1.0,
+        "single_phase": true,
+        "non_tou_only": true
+      }
+    },
+    "lifeline": [
+      {
+        "upto_units": 50,
+        "rate_pkr_per_kwh": 3.95,
+        "fixed_pkr_per_kw_month": 0.0
+      },
+      {
+        "upto_units": 100,
+        "rate_pkr_per_kwh": 7.74,
+        "fixed_pkr_per_kw_month": 0.0
+      }
+    ],
+    "protected": [
+      {
+        "upto_units": 100,
+        "rate_pkr_per_kwh": 10.54,
+        "fixed_pkr_per_kw_month": 200
+      },
+      {
+        "upto_units": 200,
+        "rate_pkr_per_kwh": 13.01,
+        "fixed_pkr_per_kw_month": 300
+      }
+    ],
+    "unprotected": [
+      {
+        "upto_units": 100,
+        "rate_pkr_per_kwh": 22.44,
+        "fixed_pkr_per_kw_month": 275
+      },
+      {
+        "upto_units": 200,
+        "rate_pkr_per_kwh": 28.91,
+        "fixed_pkr_per_kw_month": 300
+      },
+      {
+        "upto_units": 300,
+        "rate_pkr_per_kwh": 33.1,
+        "fixed_pkr_per_kw_month": 350
+      },
+      {
+        "upto_units": 400,
+        "rate_pkr_per_kwh": 36.46,
+        "fixed_pkr_per_kw_month": 400
+      },
+      {
+        "upto_units": 500,
+        "rate_pkr_per_kwh": 38.95,
+        "fixed_pkr_per_kw_month": 500
+      },
+      {
+        "upto_units": 600,
+        "rate_pkr_per_kwh": 40.22,
+        "fixed_pkr_per_kw_month": 675
+      },
+      {
+        "upto_units": 700,
+        "rate_pkr_per_kwh": 41.85,
+        "fixed_pkr_per_kw_month": 675
+      },
+      {
+        "upto_units": null,
+        "rate_pkr_per_kwh": 47.2,
+        "fixed_pkr_per_kw_month": 675
+      }
+    ],
+    "time_of_use": {
+      "modelled": false,
+      "peak_rate_pkr_per_kwh": 46.85,
+      "off_peak_rate_pkr_per_kwh": 34.53,
+      "off_peak_fixed_pkr_per_kw_month": 675,
+      "fixed_charge_basis": "50% of sanctioned load or MDI, whichever is higher"
+    },
+    "slab_application_by_tier": {
+      "lifeline": "incremental",
+      "protected": "incremental",
+      "unprotected": "single_rate"
+    }
+  },
+  "net_billing": {
+    "regulation": "NEPRA Prosumer Regulations 2026 (reported as notified 9 Feb 2026)",
+    "effective_date": "2026-02-09",
+    "source_url": "https://www.dawn.com/news/1972203",
+    "source_note": "Dawn news report; confirm against the NEPRA gazette text and KE's portal before any release. Buyback and legacy-credit rates below are SAMPLE assumptions (import rates now come from residential_slabs).",
+    "is_sample_assumption": true,
+    "contract_years": 5,
+    "capacity_cap": "sanctioned_load",
+    "export_credit_months_existing": 1,
+    "buyback_pkr_per_kwh": {
+      "low": 10.0,
+      "base": 11.0,
+      "high": 13.0
+    },
+    "legacy_net_metering_credit_pkr_per_kwh": 22.0,
+    "buyback_revisable_by_nepra": true,
+    "grandfather_cutoff_date": "2026-02-09"
+  },
+  "bill_check": {
+    "note": "Modelled bill = energy + fixed + fuel and quarterly adjustments + surcharge + electricity duty + 18% sales tax (verified for protected bills). A real bill still differs when the adjustments change, when MUCT applies, or for unprotected/lifeline tiers (not verified). Tolerances are assumptions, as a percent of the actual bill.",
+    "actual_below_model_percent": 15.0,
+    "actual_above_model_percent": 20.0
+  },
+  "bill_charges": {
+    "as_of_note": "Adjustments below are the Dec 2026 - Feb 2027 values; NEPRA changes them every quarter, so update them with each new bill.",
+    "verification": {
+      "protected": "Reproduced to the paisa on 3 real KE bills (Oct 2026 and Dec 2026, two accounts).",
+      "unprotected": "UNVERIFIED against a 2026 bill. Tax structure matches KE's online calculator (old SRO 1035 rates); surcharge is uncertain.",
+      "lifeline": "UNVERIFIED. Surcharge and slab application are assumptions."
+    },
+    "fuel_adjustment_pkr_per_kwh": 2.86,
+    "fuel_adjustment_note": "FFCA (forward-looking FCA), charged on the current month's billed units from Dec 2026 bills. Before that the monthly FCA was charged on the units of the fuel month (Oct 2026 bill: Aug-26, 126 units x 1.1086).",
+    "quarterly_adjustment_pkr_per_kwh": 1.1948,
+    "quarterly_adjustment_note": "Dec 2026 - Feb 2027. Sep - Nov 2026 was 0.5194. KE splits the units by days when the rate changes mid-cycle; the model uses one rate.",
+    "surcharge_pkr_per_kwh": {
+      "lifeline": 0.0,
+      "protected": 0.43,
+      "unprotected": 3.23
+    },
+    "surcharge_note": "Printed as 'Additional Surcharge (PHL)'. Protected 0.43 verified on bills. Unprotected 3.23 matches the PHL line of KE's calculator; that calculator also showed a separate 'Surcharge' of 1.52/unit (at 400 units, old SRO) which is NOT included here because no 2026 bill shows it.",
+    "electricity_duty_percent": 1.5,
+    "electricity_duty_note": "Charged on everything except the fixed charge.",
+    "sales_tax_percent": 18.0,
+    "sales_tax_note": "Charged on everything including fixed charges and the electricity duty.",
+    "muct_kmc_pkr": 0.0,
+    "muct_kmc_note": "Flat Rs 20 municipal charge, outside sales tax; it appeared on the Oct 2026 bill but not on either Dec 2026 bill, so it is off by default.",
+    "tv_fee_pkr": 35.0,
+    "tv_fee_note": "Rs 35 per month (one TV), added after sales tax, as in KE's online calculator. None of the 3 real 2026 bills (Oct and Dec 2026) shows a TV line, so for those accounts the model is Rs 35 too high; set this to 0 if your bill has no TV licence.",
+    "fuel_adjustment_rules": {
+      "lifeline_exempt": true,
+      "negative_not_passed_up_to_units": 300,
+      "source": "NEPRA decision on K-Electric monthly FCA Jan-Jun 2021 (TRF-362, S.R.O. 995(I)/2021, 6 Aug 2021), paras 39-40.",
+      "note": "2021 rules, not yet confirmed for 2026 bills: positive FCA applies to every category except lifeline; negative FCA is not passed on to lifeline, domestic consumers up to 300 units, or agriculture. Only matters if the fuel adjustment turns negative, and always for lifeline."
+    }
+  }
+}
